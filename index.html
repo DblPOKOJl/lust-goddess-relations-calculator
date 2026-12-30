@@ -5,203 +5,93 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Lust Goddess — Калькулятор прокачки отношений</title>
 <style>
-  * { box-sizing: border-box; }
-  :root {
-    --bg: #0b0709;
-    --card: #171016;
-    --border: rgba(255, 46, 136, .22);
-    --pink: #ff2e88;
-    --pink-soft: #ff7ab1;
-    --text: #f7eef4;
-    --muted: #9b8a94;
-    --ok: #7dffa8;
-    --bad: #ff9b9b;
+  /* ===== Дизайн-система Lust Goddess UI v2 · акцент: розово-фиолетовый ===== */
+  :root{
+    --bg:#0e0918; --srf:#1a1624; --srf2:#1b1728; --shell:#2c2834;
+    --brd:#3e3a46; --hair:rgba(255,255,255,.1); --rail:#e5e7eb;
+    --txt:#d1cece; --txt2:#9d9797; --head:#fff; --dis:#6f6880;
+    --ok:#7fd6a0; --bad:#f0908d; --inf:#9fb6d8;
+    --electric:linear-gradient(141deg,#077ac7,#6b21ef); --electric-solid:#077ac7;
+    --accent:#d786d2; --accent-hover:#e39fdf; --accent-text:#e0a0dc; --on-accent:#2a0f28;
+    --accent-gradient:linear-gradient(30deg,#f08ad0,#b44ae0);
+    --accent-gradient-hover:linear-gradient(30deg,#f79edd,#c25ce8);
+    --accent-soft:color-mix(in srgb,var(--accent) 13%,transparent);
+    --accent-border:color-mix(in srgb,var(--accent) 45%,transparent);
+    --accent-glow:color-mix(in srgb,var(--accent) 55%,transparent);
+    --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --fs-cap:12px; --fs-sm:14px; --fs:15px; --fs-sub:20px; --fs-h:40px;
+    --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px;
+    --r-ctl:8px; --r-node:12px; --r-panel:16px; --r-large:24px; --r-pill:9999px;
+    --inset-hair:inset 0 0 0 1px var(--hair);
+    --inset-glow:inset 0 0 0 1px var(--hair),inset 0 1px 0 0 var(--accent-glow),inset 0 0 60px -30px var(--accent);
+    --halo:0 0 8px rgba(0,0,0,.26);
+    --t:140ms ease;
   }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 16px;
-    color: var(--text);
-    min-height: 100vh;
-    background:
-      radial-gradient(1100px 550px at 15% -10%, rgba(255, 46, 136, .16), transparent),
-      radial-gradient(900px 500px at 90% 0%, rgba(192, 92, 255, .10), transparent),
-      var(--bg);
-    padding: 24px 16px 60px;
-  }
-  header { text-align: center; margin-bottom: 24px; }
-  h1 {
-    margin: 0 0 6px;
-    font-size: clamp(24px, 4vw, 36px);
-    background: linear-gradient(90deg, #ff2e88, #ff7ab1, #c05cff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .subtitle { margin: 0; color: var(--muted); font-size: 15px; }
-
-  /* боковые колонки одинаковые (1fr), центр — по содержимому */
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(220px, 1fr) auto minmax(220px, 1fr);
-    gap: 18px;
-    max-width: 1020px;
-    margin: 0 auto;
-    align-items: start;
-  }
-  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
-
-  .card {
-    background: linear-gradient(180deg, rgba(255,255,255,.03), transparent), var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 18px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
-  }
-  .card h2 {
-    margin: 0 0 12px;
-    font-size: 15px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--pink-soft);
-  }
-
-  .label { display: block; font-size: 15px; color: var(--muted); margin-bottom: 6px; }
-  input[type="number"] {
-    width: 100%;
-    background: #0f0a0d;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    color: var(--text);
-    padding: 10px 12px;
-    font-size: 17px;
-    outline: none;
-  }
-  input[type="number"]:focus {
-    border-color: var(--pink);
-    box-shadow: 0 0 0 3px rgba(255, 46, 136, .15);
-  }
-  .hint { margin-top: 7px; font-size: 13px; color: var(--muted); }
-
-  /* ── сетка подарков 3×3 (компактная) ── */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 94px);
-    gap: 10px;
-    justify-content: center;
-  }
-  .gift {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    padding: 12px 4px 10px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .02);
-    border: 1px solid rgba(255, 255, 255, .06);
-  }
-  .gift-icon { line-height: 0; }
-  .gift-icon svg { width: 44px; height: 44px; display: block; }
-  .icon-blue   { filter: drop-shadow(0 0 8px rgba(1, 208, 251, .45)); }
-  .icon-purple { filter: drop-shadow(0 0 8px rgba(189, 128, 225, .45)); }
-  .icon-red    { filter: drop-shadow(0 0 8px rgba(254, 71, 85, .45)); }
-  .gift-value { font-size: 13px; color: var(--muted); transition: color .15s; }
-  .gift-value.fav { color: var(--pink); font-weight: 700; }
-  .gift-count {
-    width: 52px;
-    text-align: center;
-    padding: 7px 2px;
-    font-size: 15px;
-  }
-  /* убираем спиннеры у узких инпутов количества */
-  .gift-count::-webkit-outer-spin-button,
-  .gift-count::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .gift-count { -moz-appearance: textfield; appearance: textfield; }
-  .fav { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
-  .fav input { width: 15px; height: 15px; accent-color: var(--pink); cursor: pointer; margin: 0; }
-  .heart {
-    font-size: 16px; color: #5a4150;
-    transition: color .15s, text-shadow .15s, transform .15s;
-  }
-  .fav input:checked + .heart {
-    color: var(--pink);
-    text-shadow: 0 0 10px rgba(255, 46, 136, .8);
-    transform: scale(1.2);
-  }
-
-  /* ── результат ── */
-  .big-level {
-    font-size: 40px; font-weight: 800; color: var(--pink);
-    text-shadow: 0 0 18px rgba(255, 46, 136, .35);
-  }
-  .leftover { color: var(--muted); font-size: 15px; margin-top: 2px; }
-  .totals { color: var(--muted); font-size: 13px; margin-top: 6px; }
-  .milestone {
-    margin-top: 10px; padding: 10px 12px; border-radius: 12px;
-    font-size: 15px; border: 1px dashed;
-  }
-  .milestone.ok  { color: var(--ok);  border-color: rgba(125,255,168,.35); background: rgba(125,255,168,.06); }
-  .milestone.bad { color: var(--bad); border-color: rgba(255,155,155,.25); background: rgba(255,155,155,.05); }
-
-  .actions { text-align: center; margin-top: 20px; }
-  #reset {
-    background: linear-gradient(90deg, #ff2e88, #c05cff);
-    color: #fff; border: none; border-radius: 12px;
-    padding: 12px 26px; font-size: 16px; font-weight: 700; cursor: pointer;
-    box-shadow: 0 6px 20px rgba(255, 46, 136, .3);
-  }
-  #reset:hover { filter: brightness(1.12); }
-
-  /* ── низ страницы: ссылки ── */
-  footer {
-    margin-top: 28px;
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
-    text-align: center;
-  }
-  #bug-link {
-    background: none; border: none; cursor: pointer;
-    color: var(--muted); font-size: 14px;
-    text-decoration: underline; text-underline-offset: 3px;
-    padding: 4px 8px;
-  }
-  #bug-link:hover { color: var(--pink-soft); }
-  .footer-link a {
-    color: var(--muted); font-size: 14px;
-    text-decoration: underline; text-underline-offset: 3px;
-  }
-  .footer-link a:hover { color: var(--pink-soft); }
-
-  /* ── модальное окно «нашел баг» (как в первом калькуляторе) ── */
-  .modal-overlay {
-    position: fixed; inset: 0; z-index: 100;
-    background: rgba(5, 2, 4, .7);
-    backdrop-filter: blur(3px);
-    display: flex; align-items: center; justify-content: center;
-    padding: 16px;
-  }
-  .modal-overlay[hidden] { display: none; }
-  .modal {
-    position: relative;
-    width: min(380px, 100%);
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 20px; font-size: 14px; line-height: 1.55;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
-  }
-  .modal h3 { margin: 0 0 8px; font-size: 16px; }
-  .modal ol { margin: 6px 0; padding-left: 18px; }
-  .modal a { color: var(--pink-soft); word-break: break-all; }
-  .modal-close {
-    position: absolute; top: 8px; right: 10px;
-    background: none; border: none; color: var(--muted);
-    font-size: 20px; cursor: pointer;
-  }
-  .modal-close:hover { color: var(--text); }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:var(--txt);font:400 var(--fs)/1.5 var(--font);
+    background:radial-gradient(120% 180% at 8% 115%,rgba(217,126,75,.13) 0%,transparent 40%),
+      radial-gradient(90% 120% at 100% -10%,rgba(7,122,199,.08) 0%,transparent 45%),var(--bg);
+    background-attachment:fixed;padding:var(--s5) var(--s4)}
+  header{max-width:1020px;margin:0 auto var(--s4);text-align:left}
+  h1{font-size:var(--fs-h);font-weight:300;line-height:1.02;letter-spacing:-.025em;color:var(--head);margin:0}
+  .subtitle{color:var(--txt2);font-size:var(--fs);margin:var(--s2) 0 0}
+  a{color:var(--accent-text);text-decoration:none;background:var(--electric) left bottom/0 1px no-repeat;transition:background-size var(--t);padding-bottom:1px}
+  a:hover{background-size:100% 1px}
+  .layout{display:grid;grid-template-columns:minmax(220px,1fr) auto minmax(220px,1fr);gap:var(--s3);max-width:1020px;margin:0 auto;align-items:start}
+  @media(max-width:980px){.layout{grid-template-columns:1fr}}
+  .card{background:var(--srf);border-radius:var(--r-panel);box-shadow:var(--inset-hair);padding:var(--s4)}
+  .card.result{box-shadow:var(--inset-glow)}
+  .card h2{font-size:var(--fs-cap);font-weight:400;color:var(--txt2);text-transform:uppercase;letter-spacing:.08em;margin:0 0 var(--s3)}
+  .label{display:block;font-size:var(--fs-sm);color:var(--txt2);margin:0 0 6px}
+  input[type="number"]{width:100%;background:var(--srf2);border:1px solid var(--brd);border-radius:var(--r-ctl);color:var(--txt);font:inherit;font-size:var(--fs);padding:11px 14px;transition:border-color var(--t)}
+  input[type="number"]:hover{border-color:#5a5564}
+  input[type="number"]::placeholder{color:var(--txt2)}
+  :where(a,button,input,select,[tabindex]):focus-visible{outline:2px solid var(--electric-solid);outline-offset:2px}
+  .hint{margin-top:6px;font-size:var(--fs-cap);color:var(--txt2)}
+  .grid{display:grid;grid-template-columns:repeat(3,94px);gap:10px;justify-content:center}
+  .gift{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:var(--r-node);background:var(--srf2);box-shadow:var(--inset-hair)}
+  .gift-icon{line-height:0}
+  .gift-icon svg{width:44px;height:44px;display:block}
+  .gift-value{font-size:var(--fs-cap);color:var(--txt2);transition:color var(--t)}
+  .gift-value.fav{color:var(--accent-text);font-weight:500}
+  .gift-count{width:56px;text-align:center;padding:7px 2px;font-size:var(--fs-sm)}
+  .gift-count::-webkit-outer-spin-button,.gift-count::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .gift-count{-moz-appearance:textfield;appearance:textfield}
+  .fav{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+  .fav input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;margin:0}
+  .heart{font-size:16px;color:var(--dis);transition:color var(--t),transform var(--t)}
+  .fav input:checked + .heart{color:var(--accent-text);transform:scale(1.15)}
+  .big-level{font-size:34px;font-weight:300;letter-spacing:-.02em;line-height:1.1;color:var(--accent-text)}
+  .leftover{color:var(--txt2);font-size:var(--fs);margin-top:var(--s1)}
+  .totals{color:var(--txt2);font-size:var(--fs-cap);margin-top:6px}
+  .milestone{margin-top:var(--s2);padding:10px var(--s3);border-radius:var(--r-ctl);font-size:var(--fs-sm)}
+  .milestone.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 30%,transparent)}
+  .milestone.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 30%,transparent)}
+  .actions{max-width:1020px;margin:var(--s4) auto 0;text-align:center}
+  #reset{background:rgba(13,10,25,.28);color:var(--txt);border:1px solid var(--hair);border-radius:var(--r-ctl);padding:13px 24px;font:500 var(--fs)/1.2 var(--font);cursor:pointer;box-shadow:var(--halo);transition:border-color var(--t)}
+  #reset:hover{border-color:rgba(255,255,255,.22)}
+  footer{max-width:1020px;margin:var(--s5) auto 0;padding-top:var(--s3);border-top:1px solid var(--brd);display:flex;gap:var(--s4);flex-wrap:wrap;align-items:center;font-size:var(--fs-sm)}
+  #bug-link{background:none;border:none;padding:0;font:inherit;font-size:var(--fs-sm);color:var(--accent-text);cursor:pointer;background-image:var(--electric);background-repeat:no-repeat;background-position:left bottom;background-size:0 1px;transition:background-size var(--t)}
+  #bug-link:hover{background-size:100% 1px}
+  .ovl{position:fixed;inset:0;z-index:100;background:rgba(14,9,24,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:var(--s4)}
+  .ovl[hidden]{display:none}
+  .modal{position:relative;width:min(460px,100%);background:var(--srf2);border-radius:var(--r-large);box-shadow:var(--inset-hair),var(--halo);padding:var(--s4);font-size:var(--fs-sm);line-height:1.6}
+  .modal h2{font-size:var(--fs-sub);font-weight:400;color:var(--head);margin:0 0 var(--s2)}
+  .modal .lead{color:var(--accent-text);font-size:var(--fs);margin:0 0 var(--s3)}
+  .modal .close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--txt2);font-size:22px;line-height:1;cursor:pointer;padding:4px}
+  .modal .close:hover{color:var(--head)}
+  .instructions{background:var(--srf);border-radius:var(--r-node);box-shadow:var(--inset-hair);padding:var(--s3)}
+  .instructions ol{margin:var(--s2) 0 0;padding-left:20px;line-height:1.7;color:var(--txt)}
+  .instructions li{margin-bottom:6px}
+  .instructions p{margin:0;color:var(--txt2)}
+  @media(max-width:640px){:root{--fs-h:30px}.card{padding:var(--s3)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>💗 Lust Goddess 💗</h1>
+  <h1>Lust Goddess</h1>
   <p class="subtitle">Калькулятор прокачки отношений с бойцом</p>
 </header>
 
@@ -351,7 +241,7 @@
   </section>
 
   <!-- РЕЗУЛЬТАТ -->
-  <section class="card">
+  <section class="card result" aria-live="polite">
     <h2>Результат</h2>
     <div class="big-level" id="reach-level">Уровень 1</div>
     <div class="leftover" id="reach-leftover">останется 0 баллов</div>
@@ -383,19 +273,20 @@
       2. Внеси исправления в HTML/CSS/JS, сохраняя общую стилистику и структуру.
       3. Выдай полный, исправленный и рабочий код файла.
     -->
-<div class="modal-overlay" id="bug-modal" hidden>
-  <div class="modal">
-    <button class="modal-close" id="bug-close" type="button">×</button>
-    <h3>🐛 Нашел баг? — Исправь!</h3>
-    Это же опенсорс
-    <p>Инструкция:</p>
-    <ol>
-      <li>Зайди на <a href="https://chat.qwen.ai/" target="_blank">https://chat.qwen.ai/</a> и авторизуйся</li>
-      <li>Загрузи в чат файл калькулятора (index.html) и опиши проблему, дальше он сам разберется</li>
-      <li>Скачай исправленную версию и используй офлайн</li>
-    </ol>
-    или
-    <p>Предложи коммит <a href="https://github.com/DblPOKOJl/lust-goddess-relations-calculator/" target="_blank">в репу калькулятора</a></p>
+<div class="ovl" id="bug-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bug-title">
+    <button class="close" id="bug-close" type="button" aria-label="Закрыть">&times;</button>
+    <h2 id="bug-title">Нашёл баг? Исправь!</h2>
+    <p class="lead">Это же опенсорс</p>
+    <div class="instructions">
+      <p><strong>Инструкция:</strong></p>
+      <ol>
+        <li>Зайди на <a href="https://chat.qwen.ai/" target="_blank" rel="noopener">chat.qwen.ai</a> и авторизуйся</li>
+        <li>Загрузи в чат файл калькулятора (index.html) и опиши проблему, дальше он сам разберётся</li>
+        <li>Скачай исправленную версию и используй офлайн</li>
+      </ol>
+      <p style="margin-top:var(--s3)">или предложи коммит <a href="https://github.com/DblPOKOJl/lust-goddess-relations-calculator/" target="_blank" rel="noopener">в репу калькулятора</a></p>
+    </div>
   </div>
 </div>
 
@@ -411,6 +302,22 @@
   const fmt = n => n.toLocaleString('ru-RU');
   const pointsInput = $('#current-points');
   const gifts = [...document.querySelectorAll('.gift')];
+
+  const store = (typeof localStorage !== 'undefined') ? localStorage : null;
+  const KEY = 'lg-relations-v1';
+  function saveState() {
+    if (!store) return;
+    try {
+      store.setItem(KEY, JSON.stringify({
+        points: pointsInput.value,
+        gifts: gifts.map(g => ({ q: g.querySelector('.gift-count').value, fav: g.querySelector('.gift-fav').checked }))
+      }));
+    } catch (e) {}
+  }
+  function loadState() {
+    if (!store) return null;
+    try { return JSON.parse(store.getItem(KEY)); } catch (e) { return null; }
+  }
 
   function levelFor(total) {
     let lvl = 1;
@@ -434,7 +341,6 @@
   function recalc() {
     const cur = Math.max(0, Math.floor(+pointsInput.value || 0));
     let giftPts = 0;
-
     for (const g of gifts) {
       const base = +g.dataset.value;
       const q = Math.max(0, Math.floor(+g.querySelector('.gift-count').value || 0));
@@ -442,13 +348,11 @@
       const per = fav ? base * 1.2 : base;           // +20% за любимый
       giftPts += q * per;
       const badge = g.querySelector('.gift-value');
-      badge.textContent = '+' + per;                  // +10 → +12 и т.д.
+      badge.textContent = '+' + per;
       badge.classList.toggle('fav', fav);
     }
-
     const total = cur + giftPts;
     const lvl = levelFor(total);
-
     $('#current-level-hint').textContent = '≈ ' + levelFor(cur) + ' уровень отношений';
     $('#reach-level').textContent = lvl >= 30 ? 'Уровень 30 · MAX' : 'Уровень ' + lvl;
     $('#reach-leftover').textContent = 'останется ' + fmt(total - CUM[lvl]) + ' баллов';
@@ -457,24 +361,46 @@
     setMilestone('#m30', 30, total);
   }
 
-  // живой пересчёт: любой ввод / чекбокс
-  document.querySelector('main').addEventListener('input', recalc);
-  document.querySelector('main').addEventListener('change', recalc);
+  // восстановление состояния
+  const saved = loadState();
+  if (saved) {
+    if (saved.points != null) pointsInput.value = saved.points;
+    if (Array.isArray(saved.gifts)) gifts.forEach((g, i) => {
+      const s = saved.gifts[i];
+      if (s) { g.querySelector('.gift-count').value = s.q; g.querySelector('.gift-fav').checked = !!s.fav; }
+    });
+  }
+
+  // живой пересчёт + сохранение
+  const main = document.querySelector('main');
+  main.addEventListener('input', () => { saveState(); recalc(); });
+  main.addEventListener('change', () => { saveState(); recalc(); });
 
   $('#reset').addEventListener('click', () => {
     pointsInput.value = 0;
-    gifts.forEach(g => {
-      g.querySelector('.gift-count').value = 0;
-      g.querySelector('.gift-fav').checked = false;
-    });
+    gifts.forEach(g => { g.querySelector('.gift-count').value = 0; g.querySelector('.gift-fav').checked = false; });
+    if (store) { try { store.removeItem(KEY); } catch (e) {} }
     recalc();
   });
 
-  // модальное окно «нашел баг»
+  // модальное окно: a11y (Escape, focus-trap, возврат фокуса)
+  let lastFocus = null;
   const bugModal = $('#bug-modal');
-  $('#bug-link').addEventListener('click', () => { bugModal.hidden = false; });
-  $('#bug-close').addEventListener('click', () => { bugModal.hidden = true; });
-  bugModal.addEventListener('click', e => { if (e.target === bugModal) bugModal.hidden = true; });
+  function onKey(e) {
+    if (e.key === 'Escape') { closeBug(); return; }
+    if (e.key === 'Tab') {
+      const f = bugModal.querySelectorAll('a[href],button:not([disabled])');
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+  function openBug() { lastFocus = document.activeElement; bugModal.hidden = false; document.addEventListener('keydown', onKey); $('#bug-close').focus(); }
+  function closeBug() { bugModal.hidden = true; document.removeEventListener('keydown', onKey); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('#bug-link').addEventListener('click', openBug);
+  $('#bug-close').addEventListener('click', closeBug);
+  bugModal.addEventListener('click', e => { if (e.target === bugModal) closeBug(); });
 
   recalc();
 </script>
