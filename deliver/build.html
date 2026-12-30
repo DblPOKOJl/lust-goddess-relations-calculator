@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор отношений — получить обновлённый index.html</title>
+<style>
+ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#d1cece;background:radial-gradient(120% 180% at 8% 115%,rgba(217,126,75,.13),transparent 40%),#0e0918}
+ h1{font-size:28px;font-weight:300;letter-spacing:-.02em;color:#fff;margin:0}
+ p{color:#9d9797;max-width:520px;margin:0}
+ button{border:none;border-radius:8px;padding:13px 24px;font:500 15px/1.2 inherit;cursor:pointer;color:#2a0f28;background:linear-gradient(30deg,#f08ad0,#b44ae0)}
+ #s{color:#7fd6a0;min-height:20px}
+</style>
+</head>
+<body>
+<h1>Калькулятор отношений · единый стиль</h1>
+<p>Временная страница выдачи: скачивает запакованный index.html и распаковывает его в браузере. После выкладки файла в корень репозитория папка будет удалена.</p>
+<button id="go">Скачать index.html</button>
+<div id="s"></div>
+<script>
+const s=document.getElementById('s');
+document.getElementById('go').addEventListener('click',async()=>{
+ try{
+  s.textContent='Загрузка…';
+  const t=await(await fetch('payload.b64')).text();
+  const bytes=Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const blob=await new Response(stream).blob();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();URL.revokeObjectURL(a.href);
+  s.textContent='Готово: index.html ('+blob.size+' байт). Выложи его в корень репозитория (Add file → Upload files).';
+ }catch(e){s.textContent='Ошибка: '+e.message;}
+});
+</script>
+</body>
+</html>
